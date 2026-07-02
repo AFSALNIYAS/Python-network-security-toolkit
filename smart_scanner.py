@@ -1,15 +1,23 @@
 import socket
 
+# Common services mapping
 services = {
+    21: "FTP",
+    22: "SSH",
     53: "DNS",
     80: "HTTP",
-    443: "HTTPS"
+    443: "HTTPS",
+    8080: "HTTP-ALT"
 }
 
-ports = [53,80,443]
+ports = [21, 22, 53, 80, 443, 8080]
 
-for host in range(70,80):
-    ip = f"10.13.121.{host}"
+# Get network from user
+network = input("Enter network prefix (example 192.168.1): ")
+
+# Scan host range
+for host in range(1, 255):
+    ip = f"{network}.{host}"
     print(f"\nScanning {ip}")
 
     for port in ports:
@@ -19,6 +27,6 @@ for host in range(70,80):
         result = s.connect_ex((ip, port))
 
         if result == 0:
-            print(f"[+] {ip} -> {port} ({services[port]}) OPEN")
+            print(f"[+] {ip} → Port {port} ({services[port]}) OPEN")
 
         s.close()
